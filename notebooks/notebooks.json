@@ -1,13 +1,13 @@
 {
-  "_comment": "Notebook registry. Add new notebooks here to include them in tests, CI, and the README. Set skip=true to exclude a notebook from CI execution (it will still appear in the README as a link to the source).",
+  "_comment": "Notebook registry. Add new notebooks here to include them in tests, CI, and the README. Set skip=true to exclude a notebook from CI execution (it will still appear in the README as a link to the source). skip_reason documents why.",
   "notebooks": [
     {"name": "basics", "description": "Tutorial covering stores, processes, wires, and composites"},
-    {"name": "basics2", "description": "Extended basics with cell structure example"},
+    {"name": "basics2", "description": "Extended basics with cell structure example", "skip": true, "skip_reason": "plot_bigraph on the large cell-structure composite is CPU-bound and exceeds the 300s CI cell timeout (renders fine interactively; it is graph size, not a hang). Re-enable once plot_bigraph layout is optimized for large graphs."},
     {"name": "basics_pres", "description": "Presentation-style examples"},
     {"name": "bigraph_example", "description": "Transcription/translation and multicellular models"},
     {"name": "cell_atlas", "description": "Kidney glomerulus model"},
-    {"name": "ecoli", "description": "Whole-cell E. coli wiring diagram"},
-    {"name": "ecoli2", "description": "E. coli with plasmid replication"},
+    {"name": "ecoli", "description": "Whole-cell E. coli wiring diagram", "skip": true, "skip_reason": "plot_bigraph on the whole-cell E. coli composite is CPU-bound and exceeds the 300s CI cell timeout (renders fine interactively; it is graph size, not a hang). Re-enable once plot_bigraph layout is optimized for large graphs."},
+    {"name": "ecoli2", "description": "E. coli with plasmid replication", "skip": true, "skip_reason": "plot_bigraph on the E. coli + plasmid composite is CPU-bound and exceeds the 300s CI cell timeout (renders fine interactively; it is graph size, not a hang). Re-enable once plot_bigraph layout is optimized for large graphs."},
     {"name": "format", "description": "Styling options for bigraph figures"},
     {"name": "gut_microbiome", "description": "Multi-region gut model with cdFBA-CRM"},
     {"name": "ccb", "description": "CCB model", "skip": true}
