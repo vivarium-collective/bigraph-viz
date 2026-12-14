@@ -182,15 +182,26 @@ def fit_layout(graph, target_aspect=1.6, max_aspect=2.4, max_stagger=20):
     ``graphviz.Source``. An already-compact graph is returned unchanged, and any
     measurement or unflatten failure falls back to the original graph, so plotting
     never breaks.
+
+    ``unflatten`` is a heuristic whose effect on a given shape depends on the
+    graphviz version -- an older build may leave a fan-in star untouched where a
+    newer one staggers it. So the restaggered graph is kept only when it actually
+    renders narrower than the original; otherwise the original is returned. This
+    makes the guarantee "never render worse than the original" hold on every
+    graphviz version, with the aspect reduced wherever staggering is supported.
     """
     aspect = _svg_aspect(graph)
     if aspect is None or aspect <= max_aspect:
         return graph
     stagger = max(2, min(max_stagger, round(aspect / target_aspect)))
     try:
-        return graph.unflatten(stagger=stagger, fanout=True)
+        restaggered = graph.unflatten(stagger=stagger, fanout=True)
     except Exception:
         return graph
+    new_aspect = _svg_aspect(restaggered)
+    if new_aspect is None or new_aspect >= aspect:
+        return graph  # unflatten did not help on this graphviz -- keep the original
+    return restaggered
 
 
 def get_graphviz_fig(
