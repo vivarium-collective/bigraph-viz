@@ -7842,9 +7842,9 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bigraph-schema==1.9.1
--e git+https://github.com/vivarium-collective/bigraph-viz@1e54bbb04ec9ec87ebcba99f81b649b03f8463a3#egg=bigraph_viz
-process-bigraph==1.11.2
+<pre>bigraph-schema==1.10.0
+-e git+https://github.com/vivarium-collective/bigraph-viz@3156e31c8e9bbf303e79d08308ed5a3f1c41e807#egg=bigraph_viz
+process-bigraph==1.12.0
 </pre>
 </div>
 </div>
@@ -8247,21 +8247,21 @@ Writing out/simple_store
 <polygon fill="none" points="61.2,-63 0,-63 0,-27 61.2,-27 61.2,-63" stroke="black" stroke-width="2"></polygon>
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="3.6" xml:space="preserve" y="-40.73">process1</text>
 </g>
-<!-- (&#39;process1&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input -->
-<!-- (&#39;process1&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input&#45;&gt;(&#39;process1&#39;,) -->
-<g class="edge" id="edge1">
-<title>('process1', 'p', 'o', 'r', 't', '1')_input-&gt;('process1',)</title>
-<path d="M123.61,-71.83C119.56,-70.65 95.4,-63.6 72.85,-57.03" fill="none" stroke="black" stroke-dasharray="5,2"></path>
-<polygon fill="black" points="74.04,-53.73 63.46,-54.29 72.08,-60.45 74.04,-53.73" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-69.42">port1</text>
-</g>
 <!-- (&#39;process1&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;2&#39;)_input -->
 <!-- (&#39;process1&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;2&#39;)_input&#45;&gt;(&#39;process1&#39;,) -->
-<g class="edge" id="edge2">
+<g class="edge" id="edge1">
 <title>('process1', 'p', 'o', 'r', 't', '2')_input-&gt;('process1',)</title>
+<path d="M123.61,-71.83C119.56,-70.65 95.4,-63.6 72.85,-57.03" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="74.04,-53.73 63.46,-54.29 72.08,-60.45 74.04,-53.73" stroke="black"></polygon>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-69.42">port2</text>
+</g>
+<!-- (&#39;process1&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input -->
+<!-- (&#39;process1&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input&#45;&gt;(&#39;process1&#39;,) -->
+<g class="edge" id="edge2">
+<title>('process1', 'p', 'o', 'r', 't', '1')_input-&gt;('process1',)</title>
 <path d="M123.61,-18.17C119.56,-19.35 95.4,-26.4 72.85,-32.97" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="72.08,-29.55 63.46,-35.71 74.04,-36.27 72.08,-29.55" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-33.94">port2</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-33.94">port1</text>
 </g>
 </g>
 </svg>
@@ -8619,11 +8619,11 @@ Writing out/simple_store
 <g class="graph" id="graph0" transform="scale(0.972222 0.972222) rotate(0) translate(4 141.22)">
 <title>bigraph</title>
 <polygon fill="white" points="-4,4 -4,-141.22 183.42,-141.22 183.42,4 -4,4" stroke="none"></polygon>
-<!-- (&#39;store1.1&#39;,) -->
+<!-- (&#39;store1.2&#39;,) -->
 <g class="node" id="node1">
-<title>('store1.1',)</title>
+<title>('store1.2',)</title>
 <ellipse cx="151.81" cy="-109.61" fill="none" rx="27.61" ry="27.61" stroke="black" stroke-width="2"></ellipse>
-<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="127.06" xml:space="preserve" y="-105.34">store1.1</text>
+<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="127.06" xml:space="preserve" y="-105.34">store1.2</text>
 </g>
 <!-- (&#39;process1&#39;,) -->
 <g class="node" id="node3">
@@ -8631,12 +8631,12 @@ Writing out/simple_store
 <polygon fill="none" points="61.2,-122.61 0,-122.61 0,-86.61 61.2,-86.61 61.2,-122.61" stroke="black" stroke-width="2"></polygon>
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="3.6" xml:space="preserve" y="-100.34">process1</text>
 </g>
-<!-- (&#39;store1.1&#39;,)&#45;&gt;(&#39;process1&#39;,) -->
+<!-- (&#39;store1.2&#39;,)&#45;&gt;(&#39;process1&#39;,) -->
 <g class="edge" id="edge3">
-<title>('store1.1',)-&gt;('process1',)</title>
+<title>('store1.2',)-&gt;('process1',)</title>
 <path d="M112.17,-107.99C95.97,-107.31 77.4,-106.53 62.18,-105.89" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="111.81,-111.48 121.95,-108.4 112.1,-104.48 111.81,-111.48" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-110.96">port1</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-110.96">port2</text>
 </g>
 <!-- (&#39;process2&#39;,) -->
 <g class="node" id="node4">
@@ -8644,32 +8644,32 @@ Writing out/simple_store
 <polygon fill="none" points="61.2,-55.61 0,-55.61 0,-19.61 61.2,-19.61 61.2,-55.61" stroke="black" stroke-width="2"></polygon>
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="3.6" xml:space="preserve" y="-33.34">process2</text>
 </g>
-<!-- (&#39;store1.1&#39;,)&#45;&gt;(&#39;process2&#39;,) -->
+<!-- (&#39;store1.2&#39;,)&#45;&gt;(&#39;process2&#39;,) -->
 <g class="edge" id="edge1">
-<title>('store1.1',)-&gt;('process2',)</title>
+<title>('store1.2',)-&gt;('process2',)</title>
 <path d="M127.26,-95.39C111.38,-85.8 90.04,-72.91 71.55,-61.74" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="73.56,-58.87 63.19,-56.69 69.94,-64.86 73.56,-58.87" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-85.43">port1</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-85.43">port2</text>
 </g>
-<!-- (&#39;store1.2&#39;,) -->
+<!-- (&#39;store1.1&#39;,) -->
 <g class="node" id="node2">
-<title>('store1.2',)</title>
+<title>('store1.1',)</title>
 <ellipse cx="151.81" cy="-27.61" fill="none" rx="27.61" ry="27.61" stroke="black" stroke-width="2"></ellipse>
-<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="127.06" xml:space="preserve" y="-23.34">store1.2</text>
+<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="127.06" xml:space="preserve" y="-23.34">store1.1</text>
 </g>
-<!-- (&#39;store1.2&#39;,)&#45;&gt;(&#39;process1&#39;,) -->
+<!-- (&#39;store1.1&#39;,)&#45;&gt;(&#39;process1&#39;,) -->
 <g class="edge" id="edge4">
-<title>('store1.2',)-&gt;('process1',)</title>
+<title>('store1.1',)-&gt;('process1',)</title>
 <path d="M112.78,-35.87C101.4,-39.39 89.29,-44.25 79.2,-50.86 65.23,-60.01 52.84,-74.31 44.21,-85.86" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="113.65,-39.26 122.34,-33.19 111.77,-32.52 113.65,-39.26" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-54.11">port2</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-54.11">port1</text>
 </g>
-<!-- (&#39;store1.2&#39;,)&#45;&gt;(&#39;process2&#39;,) -->
+<!-- (&#39;store1.1&#39;,)&#45;&gt;(&#39;process2&#39;,) -->
 <g class="edge" id="edge2">
-<title>('store1.2',)-&gt;('process2',)</title>
+<title>('store1.1',)-&gt;('process2',)</title>
 <path d="M125.86,-16.39C112.06,-11.62 94.63,-7.96 79.2,-11.86 76.76,-12.48 74.31,-13.25 71.87,-14.14" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="70.61,-10.87 62.8,-18.03 73.37,-17.3 70.61,-10.87" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-15.11">port2</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="79.2" xml:space="preserve" y="-15.11">port1</text>
 </g>
 </g>
 </svg>
@@ -8768,26 +8768,26 @@ Writing out/simple_store
 <ellipse cx="166.6" cy="-210.15" fill="none" rx="21.43" ry="21.43" stroke="black" stroke-width="2"></ellipse>
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="147.47" xml:space="preserve" y="-205.87">store1</text>
 </g>
-<!-- (&#39;store1&#39;, &#39;store1.1&#39;) -->
-<g class="node" id="node2">
-<title>('store1', 'store1.1')</title>
-<ellipse cx="166.6" cy="-112.36" fill="none" rx="27.61" ry="27.61" stroke="black" stroke-width="2"></ellipse>
-<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="141.85" xml:space="preserve" y="-108.09">store1.1</text>
-</g>
-<!-- (&#39;store1&#39;,)&#45;&gt;(&#39;store1&#39;, &#39;store1.1&#39;) -->
-<g class="edge" id="edge1">
-<title>('store1',)-&gt;('store1', 'store1.1')</title>
-<path d="M166.6,-187.89C166.6,-174 166.6,-155.73 166.6,-140.75" fill="none" stroke="black" stroke-width="2"></path>
-</g>
 <!-- (&#39;store1&#39;, &#39;store1.2&#39;) -->
-<g class="node" id="node3">
+<g class="node" id="node2">
 <title>('store1', 'store1.2')</title>
-<ellipse cx="93.6" cy="-112.36" fill="none" rx="27.61" ry="27.61" stroke="black" stroke-width="2"></ellipse>
-<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="68.85" xml:space="preserve" y="-108.09">store1.2</text>
+<ellipse cx="166.6" cy="-112.36" fill="none" rx="27.61" ry="27.61" stroke="black" stroke-width="2"></ellipse>
+<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="141.85" xml:space="preserve" y="-108.09">store1.2</text>
 </g>
 <!-- (&#39;store1&#39;,)&#45;&gt;(&#39;store1&#39;, &#39;store1.2&#39;) -->
-<g class="edge" id="edge2">
+<g class="edge" id="edge1">
 <title>('store1',)-&gt;('store1', 'store1.2')</title>
+<path d="M166.6,-187.89C166.6,-174 166.6,-155.73 166.6,-140.75" fill="none" stroke="black" stroke-width="2"></path>
+</g>
+<!-- (&#39;store1&#39;, &#39;store1.1&#39;) -->
+<g class="node" id="node3">
+<title>('store1', 'store1.1')</title>
+<ellipse cx="93.6" cy="-112.36" fill="none" rx="27.61" ry="27.61" stroke="black" stroke-width="2"></ellipse>
+<text font-family="Times,serif" font-size="12.00" text-anchor="start" x="68.85" xml:space="preserve" y="-108.09">store1.1</text>
+</g>
+<!-- (&#39;store1&#39;,)&#45;&gt;(&#39;store1&#39;, &#39;store1.1&#39;) -->
+<g class="edge" id="edge2">
+<title>('store1',)-&gt;('store1', 'store1.1')</title>
 <path d="M153.55,-192.02C141.49,-176.2 123.51,-152.61 110.39,-135.39" fill="none" stroke="black" stroke-width="2"></path>
 </g>
 <!-- (&#39;store1&#39;, &#39;process1&#39;) -->
@@ -8817,33 +8817,33 @@ Writing out/simple_store
 <polygon fill="black" points="266.6,-142.64 269.52,-132.45 260.89,-138.59 266.6,-142.64" stroke="black"></polygon>
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="249.42" xml:space="preserve" y="-161.22">port1</text>
 </g>
-<!-- (&#39;store1&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process1&#39;) -->
+<!-- (&#39;store1&#39;, &#39;store1.2&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process1&#39;) -->
 <g class="edge" id="edge5">
-<title>('store1', 'store1.1')-&gt;('store1', 'process1')</title>
+<title>('store1', 'store1.2')-&gt;('store1', 'process1')</title>
 <path d="M144.37,-94.41C139.87,-91.13 135.13,-87.77 130.6,-84.75 117.67,-76.12 113.69,-75.13 100.6,-66.75 89.01,-59.33 76.53,-50.95 65.37,-43.31" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="67.43,-40.47 57.21,-37.68 63.46,-46.24 67.43,-40.47" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="100.6" xml:space="preserve" y="-57.25">port1</text>
-</g>
-<!-- (&#39;store1&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process2&#39;) -->
-<g class="edge" id="edge8">
-<title>('store1', 'store1.1')-&gt;('store1', 'process2')</title>
-<path d="M172.41,-73.01C174.31,-60.52 176.32,-47.24 177.87,-36.98" fill="none" stroke="black" stroke-dasharray="5,2"></path>
-<polygon fill="black" points="168.99,-72.24 170.95,-82.65 175.91,-73.29 168.99,-72.24" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="175.27" xml:space="preserve" y="-57.25">port1</text>
-</g>
-<!-- (&#39;store1&#39;, &#39;store1.2&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process1&#39;) -->
-<g class="edge" id="edge6">
-<title>('store1', 'store1.2')-&gt;('store1', 'process1')</title>
-<path d="M67.89,-99.97C54.52,-92.58 39.38,-81.54 31.6,-66.75 28.61,-61.06 27.34,-54.44 27.02,-47.97" fill="none" stroke="black" stroke-dasharray="5,2"></path>
-<polygon fill="black" points="30.51,-48.33 27.27,-38.25 23.51,-48.15 30.51,-48.33" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="31.6" xml:space="preserve" y="-57.25">port2</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="100.6" xml:space="preserve" y="-57.25">port2</text>
 </g>
 <!-- (&#39;store1&#39;, &#39;store1.2&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process2&#39;) -->
-<g class="edge" id="edge9">
+<g class="edge" id="edge8">
 <title>('store1', 'store1.2')-&gt;('store1', 'process2')</title>
+<path d="M172.41,-73.01C174.31,-60.52 176.32,-47.24 177.87,-36.98" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="168.99,-72.24 170.95,-82.65 175.91,-73.29 168.99,-72.24" stroke="black"></polygon>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="175.27" xml:space="preserve" y="-57.25">port2</text>
+</g>
+<!-- (&#39;store1&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process1&#39;) -->
+<g class="edge" id="edge6">
+<title>('store1', 'store1.1')-&gt;('store1', 'process1')</title>
+<path d="M67.89,-99.97C54.52,-92.58 39.38,-81.54 31.6,-66.75 28.61,-61.06 27.34,-54.44 27.02,-47.97" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="30.51,-48.33 27.27,-38.25 23.51,-48.15 30.51,-48.33" stroke="black"></polygon>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="31.6" xml:space="preserve" y="-57.25">port1</text>
+</g>
+<!-- (&#39;store1&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;store1&#39;, &#39;process2&#39;) -->
+<g class="edge" id="edge9">
+<title>('store1', 'store1.1')-&gt;('store1', 'process2')</title>
 <path d="M118.19,-81.21C125.8,-72.26 134.35,-62.56 142.6,-54 148.2,-48.19 154.56,-42.13 160.45,-36.73" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="115.66,-78.78 111.91,-88.69 121.02,-83.28 115.66,-78.78" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="142.6" xml:space="preserve" y="-57.25">port2</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="142.6" xml:space="preserve" y="-57.25">port1</text>
 </g>
 </g>
 </svg>
@@ -8952,7 +8952,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="49.6" xml:space="preserve" y="-202.45">composite_process</text>
 </g>
 <!-- (&#39;composite_process&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;composite_process&#39;,) -->
-<g class="edge" id="edge5">
+<g class="edge" id="edge6">
 <title>('composite_process', 'store1.1')-&gt;('composite_process',)</title>
 <path d="M54.74,-128.66C35.55,-139.16 17.88,-154.16 28.6,-170.72 33.12,-177.7 39.39,-183.3 46.43,-187.79" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="56.07,-131.91 63.41,-124.27 52.91,-125.66 56.07,-131.91" stroke="black"></polygon>
@@ -8965,7 +8965,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="153.6" xml:space="preserve" y="-13.72">process1</text>
 </g>
 <!-- (&#39;composite_process&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;composite_process&#39;, &#39;process1&#39;) -->
-<g class="edge" id="edge7">
+<g class="edge" id="edge8">
 <title>('composite_process', 'store1.1')-&gt;('composite_process', 'process1')</title>
 <path d="M117.51,-83.74C132.26,-68.61 150.12,-50.28 163.07,-36.99" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="115.22,-81.08 110.74,-90.69 120.23,-85.97 115.22,-81.08" stroke="black"></polygon>
@@ -8978,7 +8978,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="3.6" xml:space="preserve" y="-13.72">process2</text>
 </g>
 <!-- (&#39;composite_process&#39;, &#39;store1.1&#39;)&#45;&gt;(&#39;composite_process&#39;, &#39;process2&#39;) -->
-<g class="edge" id="edge9">
+<g class="edge" id="edge10">
 <title>('composite_process', 'store1.1')-&gt;('composite_process', 'process2')</title>
 <path d="M55.91,-93.07C46.3,-86.18 37.03,-77.39 31.6,-66.75 26.92,-57.59 26.54,-46.1 27.39,-36.69" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="53.94,-95.96 64.23,-98.49 57.76,-90.1 53.94,-95.96" stroke="black"></polygon>
@@ -8991,21 +8991,21 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="148.85" xml:space="preserve" y="-108.09">store1.2</text>
 </g>
 <!-- (&#39;composite_process&#39;, &#39;store1.2&#39;)&#45;&gt;(&#39;composite_process&#39;,) -->
-<g class="edge" id="edge6">
+<g class="edge" id="edge5">
 <title>('composite_process', 'store1.2')-&gt;('composite_process',)</title>
 <path d="M141.28,-135.4C133.61,-141.91 126.08,-149.57 120.6,-157.97 114.75,-166.94 111.28,-178.43 109.26,-187.88" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="143.38,-138.21 149.04,-129.25 139.03,-132.72 143.38,-138.21" stroke="black"></polygon>
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="120.6" xml:space="preserve" y="-161.22">bridge_port2</text>
 </g>
 <!-- (&#39;composite_process&#39;, &#39;store1.2&#39;)&#45;&gt;(&#39;composite_process&#39;, &#39;process1&#39;) -->
-<g class="edge" id="edge8">
+<g class="edge" id="edge7">
 <title>('composite_process', 'store1.2')-&gt;('composite_process', 'process1')</title>
 <path d="M176.52,-72.78C177.47,-60.32 178.47,-47.1 179.24,-36.88" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="173.06,-72.15 175.8,-82.39 180.04,-72.68 173.06,-72.15" stroke="black"></polygon>
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="177.93" xml:space="preserve" y="-57.25">port2</text>
 </g>
 <!-- (&#39;composite_process&#39;, &#39;store1.2&#39;)&#45;&gt;(&#39;composite_process&#39;, &#39;process2&#39;) -->
-<g class="edge" id="edge10">
+<g class="edge" id="edge9">
 <title>('composite_process', 'store1.2')-&gt;('composite_process', 'process2')</title>
 <path d="M140.89,-90.23C115.93,-74.11 81.92,-52.15 58.29,-36.89" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="138.74,-93.01 149.03,-95.49 142.53,-87.13 138.74,-93.01" stroke="black"></polygon>
@@ -9023,21 +9023,21 @@ Writing out/simple_store
 </g>
 <!-- (&#39;composite_process&#39;,)&#45;&gt;(&#39;composite_process&#39;, &#39;process1&#39;) -->
 <!-- (&#39;composite_process&#39;,)&#45;&gt;(&#39;composite_process&#39;, &#39;process2&#39;) -->
-<!-- (&#39;composite_process&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input -->
-<!-- (&#39;composite_process&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input&#45;&gt;(&#39;composite_process&#39;,) -->
-<g class="edge" id="edge11">
-<title>('composite_process', 'p', 'o', 'r', 't', '1')_input-&gt;('composite_process',)</title>
-<path d="M80.24,-281.06C79.18,-271.23 78.49,-255.51 82.6,-242.72 83.42,-240.18 84.49,-237.65 85.72,-235.19" fill="none" stroke="black" stroke-dasharray="5,2"></path>
-<polygon fill="black" points="88.58,-237.23 90.7,-226.84 82.57,-233.64 88.58,-237.23" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="82.6" xml:space="preserve" y="-245.97">port1</text>
-</g>
 <!-- (&#39;composite_process&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;2&#39;)_input -->
 <!-- (&#39;composite_process&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;2&#39;)_input&#45;&gt;(&#39;composite_process&#39;,) -->
-<g class="edge" id="edge12">
+<g class="edge" id="edge11">
 <title>('composite_process', 'p', 'o', 'r', 't', '2')_input-&gt;('composite_process',)</title>
+<path d="M80.24,-281.06C79.18,-271.23 78.49,-255.51 82.6,-242.72 83.42,-240.18 84.49,-237.65 85.72,-235.19" fill="none" stroke="black" stroke-dasharray="5,2"></path>
+<polygon fill="black" points="88.58,-237.23 90.7,-226.84 82.57,-233.64 88.58,-237.23" stroke="black"></polygon>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="82.6" xml:space="preserve" y="-245.97">port2</text>
+</g>
+<!-- (&#39;composite_process&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input -->
+<!-- (&#39;composite_process&#39;, &#39;p&#39;, &#39;o&#39;, &#39;r&#39;, &#39;t&#39;, &#39;1&#39;)_input&#45;&gt;(&#39;composite_process&#39;,) -->
+<g class="edge" id="edge12">
+<title>('composite_process', 'p', 'o', 'r', 't', '1')_input-&gt;('composite_process',)</title>
 <path d="M130.26,-286.02C127.45,-276.74 120.77,-254.63 115.22,-236.27" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="118.64,-235.48 112.4,-226.92 111.94,-237.5 118.64,-235.48" stroke="black"></polygon>
-<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="120.6" xml:space="preserve" y="-245.97">port2</text>
+<text font-family="Times,serif" font-size="10.00" text-anchor="start" x="120.6" xml:space="preserve" y="-245.97">port1</text>
 </g>
 </g>
 </svg>
@@ -10184,7 +10184,7 @@ Writing out/simple_store
 <path d="M899.65,-1067.43C865.88,-1018.18 805.82,-930.61 766.45,-873.2" fill="none" stroke="black" stroke-width="2"></path>
 </g>
 <!-- (&#39;cell&#39;, &#39;cytoplasm&#39;, &#39;secretory&lt;br/&gt;organelles&#39;)&#45;&gt;(&#39;cell&#39;, &#39;protein&lt;br/&gt;transport&#39;) -->
-<g class="edge" id="edge65">
+<g class="edge" id="edge64">
 <title>('cell', 'cytoplasm', 'secretory&lt;br/&gt;organelles')-&gt;('cell', 'protein&lt;br/&gt;transport')</title>
 <path d="M925,-1048.66C925,-990.79 925,-897.62 925,-817.14 925,-817.14 925,-817.14 925,-148.65 925,-47.27 764.72,-25.16 695.85,-20.34" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="921.5,-1048.59 925,-1058.59 928.5,-1048.59 921.5,-1048.59" stroke="black"></polygon>
@@ -10212,7 +10212,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="762.75" xml:space="preserve" y="-705.69">transport</text>
 </g>
 <!-- (&#39;cell&#39;, &#39;cytoplasm&#39;, &#39;secretory&lt;br/&gt;organelles&#39;, &#39;transmembrane&lt;br/&gt;transport&lt;br/&gt;systems&#39;)&#45;&gt;(&#39;cell&#39;, &#39;protein&lt;br/&gt;transport&#39;) -->
-<g class="edge" id="edge64">
+<g class="edge" id="edge65">
 <title>('cell', 'cytoplasm', 'secretory&lt;br/&gt;organelles', 'transmembrane&lt;br/&gt;transport&lt;br/&gt;systems')-&gt;('cell', 'protein&lt;br/&gt;transport')</title>
 <path d="M726.47,-736.25C729.24,-721.84 734.31,-707.71 743,-696.07 754.9,-680.12 772.19,-694.08 784,-678.07 828.06,-618.34 803,-586.37 803,-512.15 803,-512.15 803,-512.15 803,-148.65 803,-119.02 802.57,-107.84 784,-84.75 761.21,-56.43 722.78,-38.39 695.77,-28.51" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="723.06,-735.37 725,-745.78 729.98,-736.43 723.06,-735.37" stroke="black"></polygon>
@@ -10220,7 +10220,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="820.25" xml:space="preserve" y="-359.13">transport</text>
 </g>
 <!-- (&#39;cell&#39;, &#39;cytoplasm&#39;, &#39;secretory&lt;br/&gt;organelles&#39;, &#39;transmembrane&lt;br/&gt;transport&lt;br/&gt;systems&#39;, &#39;ion&lt;br/&gt;transmembrane&lt;br/&gt;transport&lt;br/&gt;systems&#39;)&#45;&gt;(&#39;cell&#39;, &#39;metabolism&#39;) -->
-<g class="edge" id="edge58">
+<g class="edge" id="edge57">
 <title>('cell', 'cytoplasm', 'secretory&lt;br/&gt;organelles', 'transmembrane&lt;br/&gt;transport&lt;br/&gt;systems', 'ion&lt;br/&gt;transmembrane&lt;br/&gt;transport&lt;br/&gt;systems')-&gt;('cell', 'metabolism')</title>
 <path d="M536.49,-555.09C530.42,-550.39 524.2,-545.91 518,-541.9 509.76,-536.56 396.11,-484.86 335.88,-457.57" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="534.08,-557.64 544.08,-561.14 538.45,-552.17 534.08,-557.64" stroke="black"></polygon>
@@ -10299,7 +10299,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="349.85" xml:space="preserve" y="-606.86">organelles</text>
 </g>
 <!-- (&#39;cell&#39;, &#39;cytoplasm&#39;, &#39;cytoplasmic&lt;br/&gt;organelles&#39;, &#39;subgroup&lt;br/&gt;of&lt;br/&gt;cytoplasmic&lt;br/&gt;organelles&#39;, &#39;metabolic&lt;br/&gt;organelles&#39;, &#39;mitochondrion&#39;)&#45;&gt;(&#39;cell&#39;, &#39;metabolism&#39;) -->
-<g class="edge" id="edge57">
+<g class="edge" id="edge58">
 <title>('cell', 'cytoplasm', 'cytoplasmic&lt;br/&gt;organelles', 'subgroup&lt;br/&gt;of&lt;br/&gt;cytoplasmic&lt;br/&gt;organelles', 'metabolic&lt;br/&gt;organelles', 'mitochondrion')-&gt;('cell', 'metabolism')</title>
 <path d="M250.88,-550.41C250.17,-533.29 251.38,-514.79 256.75,-498.4 261.61,-483.56 271.92,-469.4 281.14,-458.84" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="247.35,-550.16 251.49,-559.91 254.34,-549.7 247.35,-550.16" stroke="black"></polygon>
@@ -10467,7 +10467,7 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="10.00" text-anchor="start" x="406.66" xml:space="preserve" y="-57.25">cotranslation</text>
 </g>
 <!-- (&#39;cell&#39;, &#39;cytoplasm&#39;, &#39;cytoplasmic&lt;br/&gt;organelles&#39;, &#39;subgroup&lt;br/&gt;of&lt;br/&gt;cytoplasmic&lt;br/&gt;organelles&#39;, &#39;ribonucleoprotein&lt;br/&gt;complex&lt;br/&gt;family&#39;, &#39;ribosome&lt;br/&gt;biogenesis&lt;br/&gt;community&#39;, &#39;nucleic&lt;br/&gt;acid&lt;br/&gt;binding&lt;br/&gt;complex&#39;)&#45;&gt;(&#39;cell&#39;, &#39;transcription&#39;) -->
-<g class="edge" id="edge51">
+<g class="edge" id="edge53">
 <title>('cell', 'cytoplasm', 'cytoplasmic&lt;br/&gt;organelles', 'subgroup&lt;br/&gt;of&lt;br/&gt;cytoplasmic&lt;br/&gt;organelles', 'ribonucleoprotein&lt;br/&gt;complex&lt;br/&gt;family', 'ribosome&lt;br/&gt;biogenesis&lt;br/&gt;community', 'nucleic&lt;br/&gt;acid&lt;br/&gt;binding&lt;br/&gt;complex')-&gt;('cell', 'transcription')</title>
 <path d="M729.92,-387.3C732.13,-375.64 736.61,-364.24 745,-355.88 789.74,-311.28 981.64,-299.69 1067.36,-296.72" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="726.48,-386.61 728.65,-396.98 733.42,-387.52 726.48,-386.61" stroke="black"></polygon>
@@ -10488,7 +10488,7 @@ Writing out/simple_store
 <path d="M1017,-1178.05C1017,-1097.91 1017,-960.95 1017,-880.77" fill="none" stroke="black" stroke-width="2"></path>
 </g>
 <!-- (&#39;cell&#39;, &#39;cytoplasm&#39;, &#39;transcriptional&lt;br/&gt;regulation&lt;br/&gt;complex&lt;br/&gt;family&#39;, &#39;transcriptional&lt;br/&gt;regulation&lt;br/&gt;complexes&#39;)&#45;&gt;(&#39;cell&#39;, &#39;transcription&#39;) -->
-<g class="edge" id="edge52">
+<g class="edge" id="edge54">
 <title>('cell', 'cytoplasm', 'transcriptional&lt;br/&gt;regulation&lt;br/&gt;complex&lt;br/&gt;family', 'transcriptional&lt;br/&gt;regulation&lt;br/&gt;complexes')-&gt;('cell', 'transcription')</title>
 <path d="M1018.05,-740.13C1020.14,-675.51 1026.06,-580.03 1042.5,-498.4 1056.64,-428.15 1087.4,-348.3 1101.57,-313.5" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="1014.56,-739.81 1017.76,-749.91 1021.56,-740.02 1014.56,-739.81" stroke="black"></polygon>
@@ -10676,7 +10676,7 @@ Writing out/simple_store
 <path d="M1338.97,-769.07C1337.41,-733.67 1335.27,-685.25 1333.78,-651.36" fill="none" stroke="black" stroke-width="2"></path>
 </g>
 <!-- (&#39;cell&#39;, &#39;nucleus&#39;, &#39;nuclear&lt;br/&gt;lumen&#39;, &#39;nucleolus&#39;, &#39;RNA&lt;br/&gt;processing&lt;br/&gt;complex&lt;br/&gt;family&#39;)&#45;&gt;(&#39;cell&#39;, &#39;transcription&#39;) -->
-<g class="edge" id="edge53">
+<g class="edge" id="edge52">
 <title>('cell', 'nucleus', 'nuclear&lt;br/&gt;lumen', 'nucleolus', 'RNA&lt;br/&gt;processing&lt;br/&gt;complex&lt;br/&gt;family')-&gt;('cell', 'transcription')</title>
 <path d="M1316.95,-762.48C1305.76,-737.18 1292.6,-706.29 1282,-678.07 1229.08,-537.21 1260.84,-481.5 1178,-355.88 1166.98,-339.16 1150.09,-324.33 1135.78,-313.57" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="1313.74,-763.86 1321,-771.57 1320.13,-761.01 1313.74,-763.86" stroke="black"></polygon>
@@ -10789,7 +10789,7 @@ Writing out/simple_store
 <path d="M1160.99,-1323.81C1163.47,-1244.7 1167.67,-1110.46 1170.11,-1032.79" fill="none" stroke="black" stroke-width="2"></path>
 </g>
 <!-- (&#39;cell&#39;, &#39;nucleus&#39;, &#39;nuclear&lt;br/&gt;transcriptional&lt;br/&gt;speckle&#39;, &#39;negative&lt;br/&gt;regulation&lt;br/&gt;of&lt;br/&gt;RNA&lt;br/&gt;biosynthesis&lt;br/&gt;process&#39;)&#45;&gt;(&#39;cell&#39;, &#39;transcription&#39;) -->
-<g class="edge" id="edge54">
+<g class="edge" id="edge51">
 <title>('cell', 'nucleus', 'nuclear&lt;br/&gt;transcriptional&lt;br/&gt;speckle', 'negative&lt;br/&gt;regulation&lt;br/&gt;of&lt;br/&gt;RNA&lt;br/&gt;biosynthesis&lt;br/&gt;process')-&gt;('cell', 'transcription')</title>
 <path d="M1168.61,-898.66C1166.43,-846.34 1164,-773.69 1164,-709.82 1164,-709.82 1164,-709.82 1164,-438.89 1164,-390.96 1136.81,-339.65 1120.66,-313.41" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="1165.1,-898.49 1169.02,-908.33 1172.1,-898.19 1165.1,-898.49" stroke="black"></polygon>
@@ -10871,17 +10871,17 @@ Writing out/simple_store
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="2.16" xml:space="preserve" y="-20.85">hypothesized</text>
 <text font-family="Times,serif" font-size="12.00" text-anchor="start" x="7.03" xml:space="preserve" y="-6.6">mechanism</text>
 </g>
-<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;2&#39;)_input -->
-<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;2&#39;)_input&#45;&gt;(&#39;hypothesized&lt;br/&gt;mechanism&#39;,) -->
+<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;1&#39;)_input -->
+<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;1&#39;)_input&#45;&gt;(&#39;hypothesized&lt;br/&gt;mechanism&#39;,) -->
 <g class="edge" id="edge1">
-<title>('hypothesized&lt;br/&gt;mechanism', '2')_input-&gt;('hypothesized&lt;br/&gt;mechanism',)</title>
+<title>('hypothesized&lt;br/&gt;mechanism', '1')_input-&gt;('hypothesized&lt;br/&gt;mechanism',)</title>
 <path d="M33.49,-78.67C34.52,-70.63 36.01,-59.05 37.4,-48.22" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="40.85,-48.85 38.66,-38.48 33.91,-47.95 40.85,-48.85" stroke="black"></polygon>
 </g>
-<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;1&#39;)_input -->
-<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;1&#39;)_input&#45;&gt;(&#39;hypothesized&lt;br/&gt;mechanism&#39;,) -->
+<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;2&#39;)_input -->
+<!-- (&#39;hypothesized&lt;br/&gt;mechanism&#39;, &#39;2&#39;)_input&#45;&gt;(&#39;hypothesized&lt;br/&gt;mechanism&#39;,) -->
 <g class="edge" id="edge2">
-<title>('hypothesized&lt;br/&gt;mechanism', '1')_input-&gt;('hypothesized&lt;br/&gt;mechanism',)</title>
+<title>('hypothesized&lt;br/&gt;mechanism', '2')_input-&gt;('hypothesized&lt;br/&gt;mechanism',)</title>
 <path d="M49.81,-79.56C48.66,-71.47 46.93,-59.38 45.32,-48.12" fill="none" stroke="black" stroke-dasharray="5,2"></path>
 <polygon fill="black" points="48.81,-47.8 43.93,-38.4 41.88,-48.79 48.81,-47.8" stroke="black"></polygon>
 </g>
