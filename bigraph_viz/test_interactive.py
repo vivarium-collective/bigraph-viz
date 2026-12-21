@@ -128,8 +128,14 @@ def test_a_saved_composite_is_unwrapped():
     assert unwrap_document(document) == {'x': 1.0}
 
 
+def test_a_lone_state_key_is_unwrapped():
+    """compose-api returns {'state': …} with nothing beside it."""
+    assert unwrap_document({'state': {'x': 1.0}}) == {'x': 1.0}
+
+
 def test_a_store_really_called_state_is_left_alone():
-    document = {'state': {'x': 1.0}}
+    """Among other stores, `state` is a store like any other."""
+    document = {'state': {'x': 1.0}, 'medium': {'glucose': 2.0}}
     assert unwrap_document(document) == document
 
 

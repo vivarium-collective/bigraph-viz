@@ -99,16 +99,16 @@
   var COMPOSITE_KEYS = ['schema', 'composition', 'global_time_precision',
     'bridge', 'interface'];
 
-  /* A document saved by Composite.save is {state: …, schema: …}; drawing it
-   * as given puts the whole model in one box called "state". A store really
-   * named `state` is left alone — the wrapper is only recognised next to a
-   * composite's other keys. */
+  /* A document saved by Composite.save is {state: …, schema: …}, and
+   * compose-api returns {state: …} alone; drawing either as given puts the
+   * whole model in one box called "state". Recognised only when `state` is
+   * the sole key or sits beside another composite key, so a model with a
+   * store really named `state` among others is left alone. */
   function unwrapDocument(doc) {
-    if (doc && typeof doc === 'object' && doc.state &&
-      typeof doc.state === 'object' && !Array.isArray(doc.state) &&
-      COMPOSITE_KEYS.some(function (k) { return k in doc; })) {
-      return doc.state;
-    }
+    if (!doc || typeof doc !== 'object' || !doc.state ||
+      typeof doc.state !== 'object' || Array.isArray(doc.state)) return doc;
+    if (Object.keys(doc).length === 1 ||
+      COMPOSITE_KEYS.some(function (k) { return k in doc; })) return doc.state;
     return doc;
   }
 
@@ -952,7 +952,24 @@
     try {
       payload = JSON.parse(document.getElementById('payload').textContent);
     } catch (err) { payload = {}; }
-    if (payload && payload.graph) {
+    if (payload && payload.examples && payload.examples.length) {
+      var picker = $('examples');
+      payload.examples.forEach(function (item, i) {
+        var option = document.createElement('option');
+        option.value = String(i);
+        option.textContent = item.title || ('model ' + (i + 1));
+        picker.appendChild(option);
+      });
+      $('examplesField').hidden = payload.examples.length < 2;
+      picker.addEventListener('change', function () {
+        var item = payload.examples[Number(picker.value)] || {};
+        if (item.graph) load(item.graph, item.document, item.title);
+        else loadDocument(item.document, item.title);
+      });
+      var first = payload.examples[0];
+      if (first.graph) load(first.graph, first.document, first.title);
+      else loadDocument(first.document, first.title);
+    } else if (payload && payload.graph) {
       load(payload.graph, payload.document, payload.title);
     } else if (payload && payload.document) {
       loadDocument(payload.document, payload.title);

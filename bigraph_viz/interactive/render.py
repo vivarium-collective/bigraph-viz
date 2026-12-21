@@ -186,6 +186,50 @@ def plot_interactive(
     return figure
 
 
+def render_gallery(items, *, title=None, height=620, max_array_items=64,
+                   max_string_chars=600):
+    """One page carrying several models, with a picker to switch between them.
+
+    Useful for documentation, and for comparing the variants of a study —
+    control against each perturbation — without opening three pages.
+
+    Parameters
+    ----------
+    items : mapping or sequence
+        ``{title: document}``, or a sequence of ``(title, document)``.
+    """
+    pairs = list(items.items()) if hasattr(items, "items") else list(items)
+    examples = []
+    for name, document in pairs:
+        document = unwrap_document(document)
+        examples.append({
+            "title": name,
+            "graph": to_graph_json(document, title=name),
+            "document": _prune(document, max_array_items, max_string_chars),
+        })
+    payload = {
+        "examples": examples,
+        "title": title or (examples[0]["title"] if examples else "bigraph"),
+    }
+    template = _asset("viewer.html")
+    return (
+        template
+        .replace("/*__VIEWER_CSS__*/", _asset("viewer.css"))
+        .replace("/*__VIEWER_JS__*/", _asset("viewer.js"))
+        .replace('"__PAYLOAD__"', _json_for_script(payload))
+        .replace("__HEIGHT__", str(int(height)))
+    )
+
+
+def plot_gallery(items, *, out=None, title=None, height=620, **kwargs):
+    """Build a gallery page; see :func:`render_gallery`."""
+    html = render_gallery(items, title=title, height=height, **kwargs)
+    figure = InteractiveBigraph(html, {"meta": {"counts": {}}}, height=height)
+    if out:
+        figure.write(out)
+    return figure
+
+
 class InteractiveBigraph:
     """An interactive figure. Displays itself in a notebook."""
 

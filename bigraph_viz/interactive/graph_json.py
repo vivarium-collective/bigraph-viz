@@ -104,15 +104,16 @@ def unwrap_document(document):
     """Return the bigraph inside a saved composite.
 
     A document written out by ``Composite.save`` is ``{'state': …,
-    'schema': …}``. Drawing that as given puts the whole model inside one box
-    called "state". A store genuinely named ``state`` is left alone, because
-    the wrapper is only recognized next to a composite's other keys.
+    'schema': …}``, and compose-api returns ``{'state': …}`` alone. Drawing
+    either as given puts the whole model inside one box called "state".
+
+    The wrapper is recognized only when ``state`` is the sole key or sits
+    beside another composite key, so a model with a store genuinely named
+    ``state`` among others is left alone.
     """
-    if (
-        isinstance(document, dict)
-        and isinstance(document.get("state"), dict)
-        and COMPOSITE_KEYS & set(document)
-    ):
+    if not isinstance(document, dict) or not isinstance(document.get("state"), dict):
+        return document
+    if len(document) == 1 or COMPOSITE_KEYS & set(document):
         return document["state"]
     return document
 

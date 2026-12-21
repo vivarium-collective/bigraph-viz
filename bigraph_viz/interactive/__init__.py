@@ -13,17 +13,23 @@ one too large to read, with nothing to install.
 from bigraph_viz.interactive.graph_json import (
     graph_dict_to_json,
     to_graph_json,
+    unwrap_document,
 )
 from bigraph_viz.interactive.render import (
     InteractiveBigraph,
+    plot_gallery,
     plot_interactive,
+    render_gallery,
     render_html,
 )
 
 __all__ = [
     "InteractiveBigraph",
     "graph_dict_to_json",
+    "plot_gallery",
     "plot_interactive",
+    "render_gallery",
     "render_html",
     "to_graph_json",
+    "unwrap_document",
 ]
