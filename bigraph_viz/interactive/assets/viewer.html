@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bigraph viewer</title>
+<style>/*__VIEWER_CSS__*/</style>
+</head>
+<body>
+<div id="app" class="app">
+  <header class="bar">
+    <div class="title" id="title">bigraph</div>
+    <div class="counts" id="counts"></div>
+    <div class="spacer"></div>
+    <div class="controls">
+      <label class="field" id="examplesField" hidden>
+        <span>model</span>
+        <select id="examples"></select>
+      </label>
+      <label class="field">
+        <span>layout</span>
+        <select id="layout">
+          <option value="nested">nested</option>
+          <option value="layered">layered</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="ports"> port labels</label>
+      <label class="check"><input type="checkbox" id="group" checked> group repeats</label>
+      <input type="search" id="find" placeholder="highlight…" spellcheck="false">
+      <button id="fit" title="Fit to view">fit</button>
+      <button id="panel" title="Show or hide the document">doc</button>
+      <label class="file">open<input type="file" id="file" accept=".pbg,.json,application/json"></label>
+    </div>
+  </header>
+  <div class="split">
+    <section class="canvas" id="canvas">
+      <svg id="svg" role="img" aria-label="bigraph diagram"></svg>
+      <div class="legend" id="legend"></div>
+      <div class="status" id="status" hidden></div>
+      <div class="tip" id="tip" hidden></div>
+    </section>
+    <aside class="side" id="side">
+      <div class="sidebar">
+        <input type="search" id="filter" placeholder="filter the document…" spellcheck="false">
+        <button id="collapse" title="Collapse everything">−</button>
+        <button id="expand" title="Expand one more level">+</button>
+      </div>
+      <div class="tree" id="tree"></div>
+    </aside>
+  </div>
+  <div class="drop" id="drop" hidden><div>drop a <code>.pbg</code> or JSON document</div></div>
+</div>
+<script id="payload" type="application/json">"__PAYLOAD__"</script>
+<script>/*__VIEWER_JS__*/</script>
+</body>
+</html>

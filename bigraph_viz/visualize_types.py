@@ -3,7 +3,6 @@ import difflib
 import re
 from collections import defaultdict
 import inspect
-import graphviz
 import numpy as np
 
 from bigraph_schema import is_schema_key, hierarchy_depth, Edge
@@ -13,6 +12,30 @@ from process_bigraph import allocate_core
 # Constants
 PROCESS_SCHEMA_KEYS = [
     'config', 'address', 'interval', 'inputs', 'outputs', 'instance', 'bridge']
+
+
+
+def _require_graphviz():
+    """Import Graphviz, or explain precisely what is missing.
+
+    The ``graphviz`` package on PyPI is a thin wrapper: it shells out to the
+    ``dot`` executable, which is a separate system install. Without this, the
+    package imports cleanly and then fails much later with an error that names
+    neither Graphviz nor the fix.
+    """
+    try:
+        import graphviz as _graphviz
+    except ModuleNotFoundError as err:  # pragma: no cover - import guard
+        raise ModuleNotFoundError(
+            "The Graphviz backend needs the 'graphviz' Python package and the "
+            "Graphviz system binaries.\n"
+            "    pip install 'bigraph-viz[graphviz]'\n"
+            "  and the binaries: brew install graphviz (macOS), "
+            "apt install graphviz (Debian/Ubuntu), or conda install graphviz\n"
+            "For an interactive figure that needs neither, use "
+            "bigraph_viz.interactive.plot_interactive()."
+        ) from err
+    return _graphviz
 
 
 class ResponsiveGraph:
@@ -284,6 +307,7 @@ def get_graphviz_fig(
     node_groups = node_groups or []
     process_label_size = process_label_size or node_label_size
 
+    graphviz = _require_graphviz()
     graph = graphviz.Digraph(name='bigraph', engine='dot')
     graph_attrs = {'overlap': 'false', 'rankdir': rankdir, 'dpi': dpi,
                    'splines': 'true'}

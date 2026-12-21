@@ -25,33 +25,68 @@ standardize this structure, so that it can be used as an exchange format for mul
 
 ## Getting Started
 
-
-### Dependencies
-
-Before installing `bigraph-viz`, make sure you have [Graphviz](https://pypi.org/project/graphviz/).
-
-#### Ubuntu/Debian
-
-```console
-sudo apt-get install -y graphviz
-```
-#### macOS
-
-```console
-brew install graphviz
-```
-
-#### Windows
-Download and install the Graphviz installer from the [official website](https://graphviz.org/download/). 
-Make sure to add the Graphviz bin directory to your system's PATH.
-
 ### Installation
-
-Once Graphviz is installed, you can install `bigraph-viz` using pip:
 
 ```console
 pip install bigraph-viz
 ```
+
+That is everything the **interactive backend** needs — no system packages.
+
+### Two backends
+
+| | needs | best for |
+|---|---|---|
+| `interactive.plot_interactive` | nothing beyond pip | looking at a model, including one too big to read; notebooks; sharing a page |
+| `plot_bigraph` (Graphviz) | the `graphviz` extra **and** the Graphviz system binaries | a publication-quality static SVG or PDF |
+
+The `graphviz` package on PyPI is a thin wrapper around the `dot` executable,
+which is a separate system install. That is why it is an extra rather than a
+hard dependency: it cannot be satisfied by pip alone, and it cannot work at
+all in browser Python (Pyodide, JupyterLite) where there is no subprocess.
+
+For the Graphviz backend, install both halves:
+
+```console
+pip install 'bigraph-viz[graphviz]'
+```
+
+| | |
+|---|---|
+| Ubuntu/Debian | `sudo apt-get install -y graphviz` |
+| macOS | `brew install graphviz` |
+| conda | `conda install graphviz` |
+| Windows | the [installer](https://graphviz.org/download/), with the `bin` directory on your `PATH` |
+
+### The interactive viewer
+
+```python
+from bigraph_viz.interactive import plot_interactive
+
+plot_interactive(document)                     # inline in a notebook
+plot_interactive(document, out='model.html')   # a page to open or share
+```
+
+The page draws the **place graph as containment** — a store nested in a store
+is drawn inside it — and the **link graph as wires** between what those boxes
+hold, which is the structure the formalism describes. Layout is ELK's layered
+algorithm, the same family as Graphviz `dot`, run in the browser; with no
+network it falls back to a built-in layout rather than showing nothing.
+
+Alongside the diagram is the document itself, with large arrays and embedded
+model source (SBML and the like) reduced to one-line summaries — which is what
+keeps a page over a spatial model to a few hundred kilobytes rather than the
+document's several megabytes. The page also accepts a `.pbg` dropped onto it,
+so one copy serves any document.
+
+Two defaults worth knowing: repeated units (sixteen copies of a cell) collapse
+to one node with a `×16` badge, and leaf stores that nothing wires to are
+hidden. Both are reported in the header and switchable.
+
+For a renderer of your own, `to_graph_json(document)` returns the whole
+structure — nodes with their nesting, and wires with direction and port — as
+plain JSON, built from the same `generate_graph_dict` the Graphviz backend
+uses.
 
 <!-- BEGIN NOTEBOOKS -->
 ## Notebooks

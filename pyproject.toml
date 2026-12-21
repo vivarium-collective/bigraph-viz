@@ -36,8 +36,14 @@ classifiers = [
 dependencies = [
     "bigraph-schema>=1.2.3",
     "process-bigraph>=1.2.2",
-    "graphviz",
 ]
+
+[project.optional-dependencies]
+# The Graphviz backend. The PyPI package is a thin wrapper that shells out to
+# the `dot` executable, a separate system install (brew/apt/conda), so it
+# cannot be satisfied by pip alone and is no use in browser Python. The
+# interactive backend needs neither and is always available.
+graphviz = ["graphviz"]
 
 [dependency-groups]
 dev = [
@@ -49,3 +55,6 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["bigraph_viz*"]
+
+[tool.setuptools.package-data]
+"bigraph_viz.interactive" = ["assets/*"]
