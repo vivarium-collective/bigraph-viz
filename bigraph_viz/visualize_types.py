@@ -119,6 +119,45 @@ def apply_line_breaks(label, label_separator):
     return label
 
 
+# Formalism drawing primitives (open-bigraph sites / template placeholders).
+# A SITE is an OPEN hole □ — a dashed, un-filled placeholder, visually distinct
+# from both a plain store (solid circle) and an empty store. Applied as per-node
+# overrides so a marked node differs from its neighbours without changing the
+# running default. Importable so figure generators and tests can reference it.
+SITE_NODE_SPEC = {
+    'shape': 'box',
+    'style': 'dashed,rounded',
+    'color': '#64748b',
+    'penwidth': '1.5',
+}
+# A TEMPLATE node is an element the compiler INJECTED from a template (a
+# `compile_default`, e.g. the default price ODE) — marked with a distinct fill +
+# dashed border to signal "not authored by an actor". On a node that is also a
+# site, the site shape wins and the template fill is overlaid.
+TEMPLATE_NODE_SPEC = {
+    'style': 'filled,dashed',
+    'fillcolor': '#fdf6b2',
+    'color': '#b45309',
+}
+
+
+def _formalism_node_overrides(node):
+    """Per-node Graphviz attribute overrides for the formalism primitives.
+
+    Reads the ``site`` / ``template`` attributes a hand-assembled graph_dict may
+    carry on a node and returns the graphviz node attributes that style it. An
+    ordinary node (neither attribute) yields ``{}`` and renders unchanged. When a
+    node is both a site and a template, the site shape/stroke applies first and
+    the template fill is overlaid.
+    """
+    overrides = {}
+    if node.get('site'):
+        overrides.update(SITE_NODE_SPEC)
+    if node.get('template'):
+        overrides.update(TEMPLATE_NODE_SPEC)
+    return overrides
+
+
 def add_node_to_graph(
         graph,
         node,
@@ -179,7 +218,7 @@ def add_node_to_graph(
         node_label += "</TABLE>>"
 
     graph.attr('node', **state_node_spec)
-    graph.node(node_name, label=node_label)
+    graph.node(node_name, label=node_label, **_formalism_node_overrides(node))
     return node_name
 
 
@@ -600,6 +639,9 @@ def get_graphviz_fig(
         according to collapse_mode and collapse_selectors.
         """
         graph.attr('node', **process_node_spec)
+        # map a process path-string back to its node dict so site/template
+        # markers style a process node too (not only state nodes)
+        process_by_path = {str(n['path']): n for n in graph_dict['process_nodes']}
         process_fingerprints = defaultdict(list)
 
         # Group processes by connectivity "fingerprint"
@@ -644,12 +686,14 @@ def get_graphviz_fig(
                 # Draw remaining (unselected) entries individually
                 remaining = [e for e in entries if e not in selected]
                 for path, path_str, name in remaining:
-                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)))
+                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)),
+                               **_formalism_node_overrides(process_by_path.get(path_str, {})))
                     node_names.append(path_str)
             else:
                 # No effective collapse here: draw all individually
                 for path, path_str, name in entries:
-                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)))
+                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)),
+                               **_formalism_node_overrides(process_by_path.get(path_str, {})))
                     node_names.append(path_str)
 
         # Return original process paths and collapse map
@@ -871,6 +915,80 @@ def get_graphviz_fig(
             graph, target_aspect=fit_target_aspect, max_aspect=fit_max_aspect)
 
     return graph
+
+
+def plot_rewrite(left, right, label='⇒', **fig_kwargs):
+    """Draw a parametric reaction rule as a redex => reactum pair.
+
+    ``left`` and ``right`` are graph_dicts (the same shape ``get_graphviz_fig``
+    consumes). They are rendered into two side-by-side clustered subgraphs of one
+    figure, with a single arrow labelled ``label`` pointing left -> right. Each
+    side's node ids are prefixed so a ``left`` and ``right`` that share node names
+    stay distinct (the label, the node's leaf name, is preserved). An empty side is
+    allowed — the arrow is still drawn against a placeholder anchor. ``fig_kwargs``
+    pass through to the per-side ``get_graphviz_fig`` (so site/template styling and
+    all render options apply). Returns a ``graphviz.Digraph``.
+
+    Note: per-path ``fig_kwargs`` addressed by node path (``node_groups``,
+    ``collapse_paths``, ``remove_paths``, the ``node_*_colors`` dicts) are keyed on
+    the *original*, un-prefixed paths and so do not take effect through the sentinel
+    prefix; keep those for ``get_graphviz_fig`` and style rewrite fragments via the
+    ``site``/``template`` node attributes instead.
+    """
+    import copy as _copy
+    import graphviz as _gv
+
+    def _prefixed(gd, pfx):
+        gd = _copy.deepcopy(gd or {})
+        def pp(path):
+            return tuple([pfx, *list(path)])
+        for key in ('state_nodes', 'process_nodes'):
+            for n in gd.get(key, []) or []:
+                n['path'] = pp(n['path'])
+        for e in gd.get('place_edges', []) or []:
+            e['parent'] = pp(e['parent'])
+            e['child'] = pp(e['child'])
+        for key in ('input_edges', 'output_edges', 'bidirectional_edges',
+                    'disconnected_input_edges', 'disconnected_output_edges'):
+            for e in gd.get(key, []) or []:
+                if 'edge_path' in e:
+                    e['edge_path'] = pp(e['edge_path'])
+                if e.get('target_path') is not None:
+                    e['target_path'] = pp(e['target_path'])
+        # link-graph bonds: re-prefix each endpoint so it still matches its
+        # (now-prefixed) node path inside get_graphviz_fig, otherwise the bond is
+        # filtered out against valid_paths and silently dropped.
+        for entry in gd.get('place_link_endpoints', []) or []:
+            if entry.get('endpoint_path') is not None:
+                entry['endpoint_path'] = pp(entry['endpoint_path'])
+        gd.setdefault('state_nodes', [])
+        gd.setdefault('process_nodes', [])
+        return gd
+
+    parent = _gv.Digraph(name='rewrite', engine='dot')
+    parent.attr(rankdir='LR', overlap='false', splines='true')
+
+    anchors = {}
+    for side, gd, title in (('L', left, 'redex'), ('R', right, 'reactum')):
+        pfx = f'_{side}'
+        sub = get_graphviz_fig(_prefixed(gd, pfx), **fig_kwargs)
+        sub.name = f'cluster_{side}'
+        sub.attr(label=title, style='rounded', color='#cbd5e1', fontsize='11pt')
+        parent.subgraph(sub)
+        nodes = (gd.get('state_nodes') or []) + (gd.get('process_nodes') or [])
+        anchors[side] = str(tuple([pfx, *list(nodes[0]['path'])])) if nodes else None
+
+    left_anchor = anchors['L'] or '_rw_left'
+    right_anchor = anchors['R'] or '_rw_right'
+    if anchors['L'] is None:
+        parent.node('_rw_left', label='', shape='point', width='0.05')
+    if anchors['R'] is None:
+        parent.node('_rw_right', label='', shape='point', width='0.05')
+    # constraint left at the default (true) so the arrow reliably ranks the
+    # reactum to the right of the redex under rankdir=LR.
+    parent.edge(left_anchor, right_anchor, label=label, penwidth='2',
+                color='#0f172a', fontsize='13pt', minlen='2')
+    return parent
 
 
 def plot_graph(graph_dict,
