@@ -119,6 +119,32 @@ def apply_line_breaks(label, label_separator):
     return label
 
 
+# Formalism drawing primitives (open-bigraph sites / template placeholders).
+# A SITE is an OPEN hole □ — a dashed, un-filled placeholder, visually distinct
+# from both a plain store (solid circle) and an empty store. Applied as per-node
+# overrides so a marked node differs from its neighbours without changing the
+# running default. Importable so figure generators and tests can reference it.
+SITE_NODE_SPEC = {
+    'shape': 'box',
+    'style': 'dashed,rounded',
+    'color': '#64748b',
+    'penwidth': '1.5',
+}
+
+
+def _formalism_node_overrides(node):
+    """Per-node Graphviz attribute overrides for the formalism primitives.
+
+    Reads the ``site`` / ``template`` attributes a hand-assembled graph_dict may
+    carry on a node and returns the graphviz node attributes that style it. An
+    ordinary node (neither attribute) yields ``{}`` and renders unchanged.
+    """
+    overrides = {}
+    if node.get('site'):
+        overrides.update(SITE_NODE_SPEC)
+    return overrides
+
+
 def add_node_to_graph(
         graph,
         node,
@@ -179,7 +205,7 @@ def add_node_to_graph(
         node_label += "</TABLE>>"
 
     graph.attr('node', **state_node_spec)
-    graph.node(node_name, label=node_label)
+    graph.node(node_name, label=node_label, **_formalism_node_overrides(node))
     return node_name
 
 
@@ -600,6 +626,9 @@ def get_graphviz_fig(
         according to collapse_mode and collapse_selectors.
         """
         graph.attr('node', **process_node_spec)
+        # map a process path-string back to its node dict so site/template
+        # markers style a process node too (not only state nodes)
+        process_by_path = {str(n['path']): n for n in graph_dict['process_nodes']}
         process_fingerprints = defaultdict(list)
 
         # Group processes by connectivity "fingerprint"
@@ -644,12 +673,14 @@ def get_graphviz_fig(
                 # Draw remaining (unselected) entries individually
                 remaining = [e for e in entries if e not in selected]
                 for path, path_str, name in remaining:
-                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)))
+                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)),
+                               **_formalism_node_overrides(process_by_path.get(path_str, {})))
                     node_names.append(path_str)
             else:
                 # No effective collapse here: draw all individually
                 for path, path_str, name in entries:
-                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)))
+                    graph.node(path_str, label=make_label(apply_line_breaks(name, label_separator)),
+                               **_formalism_node_overrides(process_by_path.get(path_str, {})))
                     node_names.append(path_str)
 
         # Return original process paths and collapse map
