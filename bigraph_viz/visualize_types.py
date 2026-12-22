@@ -130,6 +130,15 @@ SITE_NODE_SPEC = {
     'color': '#64748b',
     'penwidth': '1.5',
 }
+# A TEMPLATE node is an element the compiler INJECTED from a template (a
+# `compile_default`, e.g. the default price ODE) — marked with a distinct fill +
+# dashed border to signal "not authored by an actor". On a node that is also a
+# site, the site shape wins and the template fill is overlaid.
+TEMPLATE_NODE_SPEC = {
+    'style': 'filled,dashed',
+    'fillcolor': '#fdf6b2',
+    'color': '#b45309',
+}
 
 
 def _formalism_node_overrides(node):
@@ -137,11 +146,15 @@ def _formalism_node_overrides(node):
 
     Reads the ``site`` / ``template`` attributes a hand-assembled graph_dict may
     carry on a node and returns the graphviz node attributes that style it. An
-    ordinary node (neither attribute) yields ``{}`` and renders unchanged.
+    ordinary node (neither attribute) yields ``{}`` and renders unchanged. When a
+    node is both a site and a template, the site shape/stroke applies first and
+    the template fill is overlaid.
     """
     overrides = {}
     if node.get('site'):
         overrides.update(SITE_NODE_SPEC)
+    if node.get('template'):
+        overrides.update(TEMPLATE_NODE_SPEC)
     return overrides
 
 

@@ -42,3 +42,22 @@ def test_site_on_process_node_is_styled():
         process_nodes=[{'name': 'RulesProcess', 'path': ('rules',), 'site': True}],
     )
     assert 'dashed' in _src(gd)
+
+
+# ---- Task 2: template / placeholder node --------------------------------------
+
+def test_template_node_gets_distinct_fill():
+    gd = _gd([
+        {'name': 'price_ode', 'path': ('price_ode',), 'value': None, 'type': None, 'template': True},
+        {'name': 'H', 'path': ('H',), 'value': 1.0, 'type': 'float'},
+    ])
+    src = _src(gd)
+    assert 'price_ode' in src
+    assert 'filled' in src          # template carries a fill distinct from the default
+
+
+def test_site_and_template_on_one_node_is_well_defined():
+    gd = _gd([{'name': 'x', 'path': ('x',), 'value': None, 'type': None,
+               'site': True, 'template': True}])
+    src = _src(gd)
+    assert 'dashed' in src and 'filled' in src   # site shape/stroke + template fill
