@@ -917,6 +917,66 @@ def get_graphviz_fig(
     return graph
 
 
+def plot_rewrite(left, right, label='⇒', **fig_kwargs):
+    """Draw a parametric reaction rule as a redex => reactum pair.
+
+    ``left`` and ``right`` are graph_dicts (the same shape ``get_graphviz_fig``
+    consumes). They are rendered into two side-by-side clustered subgraphs of one
+    figure, with a single arrow labelled ``label`` pointing left -> right. Each
+    side's node ids are prefixed so a ``left`` and ``right`` that share node names
+    stay distinct (the label, the node's leaf name, is preserved). An empty side is
+    allowed — the arrow is still drawn against a placeholder anchor. ``fig_kwargs``
+    pass through to the per-side ``get_graphviz_fig`` (so site/template styling and
+    all render options apply). Returns a ``graphviz.Digraph``.
+    """
+    import copy as _copy
+    import graphviz as _gv
+
+    def _prefixed(gd, pfx):
+        gd = _copy.deepcopy(gd or {})
+        def pp(path):
+            return tuple([pfx, *list(path)])
+        for key in ('state_nodes', 'process_nodes'):
+            for n in gd.get(key, []) or []:
+                n['path'] = pp(n['path'])
+        for e in gd.get('place_edges', []) or []:
+            e['parent'] = pp(e['parent'])
+            e['child'] = pp(e['child'])
+        for key in ('input_edges', 'output_edges', 'bidirectional_edges',
+                    'disconnected_input_edges', 'disconnected_output_edges'):
+            for e in gd.get(key, []) or []:
+                if 'edge_path' in e:
+                    e['edge_path'] = pp(e['edge_path'])
+                if e.get('target_path') is not None:
+                    e['target_path'] = pp(e['target_path'])
+        gd.setdefault('state_nodes', [])
+        gd.setdefault('process_nodes', [])
+        return gd
+
+    parent = _gv.Digraph(name='rewrite', engine='dot')
+    parent.attr(rankdir='LR', overlap='false', splines='true')
+
+    anchors = {}
+    for side, gd, title in (('L', left, 'redex'), ('R', right, 'reactum')):
+        pfx = f'_{side}'
+        sub = get_graphviz_fig(_prefixed(gd, pfx), **fig_kwargs)
+        sub.name = f'cluster_{side}'
+        sub.attr(label=title, style='rounded', color='#cbd5e1', fontsize='11pt')
+        parent.subgraph(sub)
+        nodes = (gd.get('state_nodes') or []) + (gd.get('process_nodes') or [])
+        anchors[side] = str(tuple([pfx, *list(nodes[0]['path'])])) if nodes else None
+
+    left_anchor = anchors['L'] or '_rw_left'
+    right_anchor = anchors['R'] or '_rw_right'
+    if anchors['L'] is None:
+        parent.node('_rw_left', label='', shape='point', width='0.05')
+    if anchors['R'] is None:
+        parent.node('_rw_right', label='', shape='point', width='0.05')
+    parent.edge(left_anchor, right_anchor, label=label, penwidth='2',
+                color='#0f172a', fontsize='13pt', constraint='false', minlen='2')
+    return parent
+
+
 def plot_graph(graph_dict,
                out_dir='out',
                filename=None,
