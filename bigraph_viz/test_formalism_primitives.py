@@ -86,3 +86,40 @@ def test_plot_rewrite_empty_side_ok():
     empty = _gd([])
     dot = plot_rewrite(L, empty, label='⇒').source
     assert '⇒' in dot                      # arrow/label still drawn, no crash
+
+
+def test_plot_rewrite_preserves_link_bonds():
+    # a link-graph bond on a side must survive the id-prefixing (review Important #1)
+    L = {
+        'state_nodes': [
+            {'name': 'a', 'path': ('a',), 'value': 1.0, 'type': 'float'},
+            {'name': 'b', 'path': ('b',), 'value': 1.0, 'type': 'float'},
+        ],
+        'process_nodes': [],
+        'place_link_endpoints': [
+            {'endpoint_path': ('a',), 'anchor': 'bond1'},
+            {'endpoint_path': ('b',), 'anchor': 'bond1'},
+        ],
+    }
+    R = _gd([{'name': 'c', 'path': ('c',), 'value': 1.0, 'type': 'float'}])
+    dot = plot_rewrite(L, R, label='⇒').source
+    assert '__link__bond1' in dot          # the bond midpoint is drawn, not silently dropped
+
+
+# ---- Review Focus #1: one figure, site + template + ordinary, each distinct ----
+
+def _node_line(src, node_id_substr):
+    return next(l for l in src.splitlines() if node_id_substr in l and '[label' in l)
+
+
+def test_mixed_site_template_ordinary_each_distinct():
+    gd = _gd([
+        {'name': 'virus', 'path': ('virus',), 'value': None, 'type': None, 'site': True},
+        {'name': 'price_ode', 'path': ('price_ode',), 'value': None, 'type': None, 'template': True},
+        {'name': 'H', 'path': ('H',), 'value': 1.0, 'type': 'float'},
+    ])
+    src = _src(gd)
+    assert 'dashed' in _node_line(src, "'virus'")        # the SITE node carries the dash
+    assert 'filled' in _node_line(src, "'price_ode'")    # the TEMPLATE node carries the fill
+    ordinary = _node_line(src, "'H'")
+    assert 'dashed' not in ordinary and 'filled' not in ordinary   # ordinary unchanged

@@ -928,6 +928,12 @@ def plot_rewrite(left, right, label='⇒', **fig_kwargs):
     allowed — the arrow is still drawn against a placeholder anchor. ``fig_kwargs``
     pass through to the per-side ``get_graphviz_fig`` (so site/template styling and
     all render options apply). Returns a ``graphviz.Digraph``.
+
+    Note: per-path ``fig_kwargs`` addressed by node path (``node_groups``,
+    ``collapse_paths``, ``remove_paths``, the ``node_*_colors`` dicts) are keyed on
+    the *original*, un-prefixed paths and so do not take effect through the sentinel
+    prefix; keep those for ``get_graphviz_fig`` and style rewrite fragments via the
+    ``site``/``template`` node attributes instead.
     """
     import copy as _copy
     import graphviz as _gv
@@ -949,6 +955,12 @@ def plot_rewrite(left, right, label='⇒', **fig_kwargs):
                     e['edge_path'] = pp(e['edge_path'])
                 if e.get('target_path') is not None:
                     e['target_path'] = pp(e['target_path'])
+        # link-graph bonds: re-prefix each endpoint so it still matches its
+        # (now-prefixed) node path inside get_graphviz_fig, otherwise the bond is
+        # filtered out against valid_paths and silently dropped.
+        for entry in gd.get('place_link_endpoints', []) or []:
+            if entry.get('endpoint_path') is not None:
+                entry['endpoint_path'] = pp(entry['endpoint_path'])
         gd.setdefault('state_nodes', [])
         gd.setdefault('process_nodes', [])
         return gd
@@ -972,8 +984,10 @@ def plot_rewrite(left, right, label='⇒', **fig_kwargs):
         parent.node('_rw_left', label='', shape='point', width='0.05')
     if anchors['R'] is None:
         parent.node('_rw_right', label='', shape='point', width='0.05')
+    # constraint left at the default (true) so the arrow reliably ranks the
+    # reactum to the right of the redex under rankdir=LR.
     parent.edge(left_anchor, right_anchor, label=label, penwidth='2',
-                color='#0f172a', fontsize='13pt', constraint='false', minlen='2')
+                color='#0f172a', fontsize='13pt', minlen='2')
     return parent
 
 
