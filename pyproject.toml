@@ -34,8 +34,8 @@ classifiers = [
 ]
 
 dependencies = [
-    "bigraph-schema>=1.2.3",
-    "process-bigraph>=1.2.2",
+    "bigraph-schema>=1.11.2",
+    "process-bigraph>=1.13.2",
 ]
 
 [project.optional-dependencies]
